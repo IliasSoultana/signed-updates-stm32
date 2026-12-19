@@ -1,0 +1,6 @@
+keys/
+dist/
+firmware/.pio/
+__pycache__/
+demo/*.bin
+demo/otherkey/
