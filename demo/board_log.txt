@@ -1,0 +1,30 @@
+> version --port COM6
+board: v0
+
+> send --port COM6 --dir dist/v2
+sending {'name': 'stm32-node', 'sha256': '0c8a2b0856aba63138b206d70ab0bc7c3808569f759af77c50b60aa35e7d9729', 'size': 8192, 'version': 2} 
+board: OK v2
+
+> send --port COM6 --dir dist/v2
+sending {'name': 'stm32-node', 'sha256': '0c8a2b0856aba63138b206d70ab0bc7c3808569f759af77c50b60aa35e7d9729', 'size': 8192, 'version': 2} 
+board: REJECT not newer than installed version
+
+> send --port COM6 --dir dist/v3 --corrupt
+sending {'name': 'stm32-node', 'sha256': 'b6166b72d939bdbd07d99c4bb79c20406500de6316f2eaaa4611588085c57c88', 'size': 8192, 'version': 3} corrupted
+board: REJECT hash mismatch
+
+> send --port COM6 --dir dist/v3_wrongkey
+sending {'name': 'stm32-node', 'sha256': 'b6166b72d939bdbd07d99c4bb79c20406500de6316f2eaaa4611588085c57c88', 'size': 8192, 'version': 3} 
+board: REJECT bad signature
+
+> send --port COM6 --dir dist/v3
+sending {'name': 'stm32-node', 'sha256': 'b6166b72d939bdbd07d99c4bb79c20406500de6316f2eaaa4611588085c57c88', 'size': 8192, 'version': 3} 
+board: OK v3
+
+> send --port COM6 --dir dist/v2
+sending {'name': 'stm32-node', 'sha256': '0c8a2b0856aba63138b206d70ab0bc7c3808569f759af77c50b60aa35e7d9729', 'size': 8192, 'version': 2} 
+board: REJECT not newer than installed version
+
+> version --port COM6
+board: v3
+
