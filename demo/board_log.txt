@@ -28,3 +28,11 @@ board: REJECT not newer than installed version
 > version --port COM6
 board: v3
 
+
+--- after powering the board off and on again ---
+
+> version --port COM6
+board: v3
+
+> send --port COM6 --dir dist/v2
+board: REJECT not newer than installed version

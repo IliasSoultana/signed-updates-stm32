@@ -54,6 +54,9 @@ board: REJECT not newer than installed version
 board: v3
 ```
 
+After unplugging the board and plugging it in again it still reports v3 and
+still refuses v2, so the stored version survives a power cycle.
+
 ## what the tests cover
 
 `signedota/device.py` does the same checks as `firmware/src/main.cpp`, so they
